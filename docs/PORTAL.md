@@ -104,6 +104,9 @@ Needs a real student account. Only tick what you have seen work.
 | CAPTCHA after 3 wrong passwords | | |
 | Portal+ shows the same courses, grades, fees and exams as Original, page by page | | |
 | AIUB One style, light and dark | | |
+| The portal's menu rows are hidden on every page, and shown with Original | | |
+| Menu lists every link of the portal's own menu | | |
+| Notifications: the count, opening the list, opening one, closing it | | |
 | Save the routine picture from registration and offered courses | | |
 | Close the app fully, reopen after 1 minute: still signed in | | |
 | The same after 30 minutes, and the next day | | |
