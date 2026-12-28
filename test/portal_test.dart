@@ -96,6 +96,19 @@ void main() {
       }
     });
 
+    test('is not fooled by capitals or lookalike hosts', () {
+      expect(go('HTTPS://PORTAL.AIUB.EDU/Student'), isA<OpenInside>());
+      expect(go('JavaScript:alert(1)'), isA<Refuse>());
+      for (final url in [
+        'https://portal-aiub.edu/',
+        'https://portal.aiub.edu.bd/',
+        'https://example.com/portal.aiub.edu',
+        'https://example.com/?next=https://portal.aiub.edu',
+      ]) {
+        expect(go(url), isA<OpenOutside>(), reason: url);
+      }
+    });
+
     test('refuses addresses that could run code or read files', () {
       for (final url in [
         'javascript:alert(1)',
