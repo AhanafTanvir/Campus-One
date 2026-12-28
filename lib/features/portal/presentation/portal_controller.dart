@@ -61,6 +61,15 @@ class PortalController extends Notifier<PortalState> {
 
   WebViewController? _web;
   bool _started = false;
+
+  /// How long a page may take to answer one of the app's small scripts.
+  static const _scriptTimeout = Duration(seconds: 5);
+
+  /// Shorter, because the menu waits for it before it opens.
+  static const _unreadTimeout = Duration(milliseconds: 500);
+  static const _signOutTimeout = Duration(seconds: 12);
+  static const _recoverEvery = Duration(seconds: 8);
+
   PortalLook _look = PortalLook.original;
   bool _dark = false;
   Color _background = AppColors.light.background;
@@ -404,7 +413,7 @@ class PortalController extends Notifier<PortalState> {
     _recovery?.cancel();
     if (problem != PortalProblem.offline) return;
     // Comes back by itself once the connection does.
-    _recovery = Timer.periodic(const Duration(seconds: 8), (_) => _recover());
+    _recovery = Timer.periodic(_recoverEvery, (_) => _recover());
   }
 
   Future<void> _recover() async {
@@ -452,7 +461,7 @@ class PortalController extends Notifier<PortalState> {
     try {
       final result = await _web
           ?.runJavaScriptReturningResult(PortalBars.unread)
-          .timeout(const Duration(milliseconds: 500));
+          .timeout(_unreadTimeout);
       return num.tryParse('$result')?.toInt() ?? 0;
     } on Object {
       return 0;
@@ -506,7 +515,7 @@ class PortalController extends Notifier<PortalState> {
     try {
       final wanted = await web
           .runJavaScriptReturningResult(PortalPlus.isWanted)
-          .timeout(const Duration(seconds: 5));
+          .timeout(_scriptTimeout);
       if (!PortalPlus.isTrue(wanted)) return;
       await web.runJavaScript(await ref.read(portalPlusProvider.future));
     } on Object {
@@ -594,7 +603,7 @@ class PortalController extends Notifier<PortalState> {
     var confirmed = true;
     try {
       await _load(AppConfig.portalLogout);
-      await waiting.future.timeout(const Duration(seconds: 12));
+      await waiting.future.timeout(_signOutTimeout);
     } on Object {
       confirmed = false;
     }
