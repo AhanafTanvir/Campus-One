@@ -1,0 +1,12 @@
+# Same line endings on every computer.
+* text=auto eol=lf
+*.bat text eol=crlf
+*.ps1 text eol=crlf
+
+*.png binary
+*.ttf binary
+*.jar binary
+
+# Built from tool/portal_plus, so not worth reading in a diff.
+assets/portal_plus/portal_plus.js -diff linguist-generated
+pubspec.lock linguist-generated
