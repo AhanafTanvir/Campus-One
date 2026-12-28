@@ -4,9 +4,19 @@ An unofficial app around the official AIUB student portal, for Android and iOS f
 codebase.
 
 The app opens the real https://portal.aiub.edu in a WebView. You sign in on AIUB's own login page,
-and every record on screen comes from the portal. AIUB One adds the controls around it, three page
-styles (one with the redrawn pages of the AIUB Portal+ extension by mdrijoanmaruf), downloads, an offline screen and an optional fingerprint lock. It has no login form, no
-sample data and no server of its own.
+and every record on screen comes from the portal. It has no login form, no sample data and no server
+of its own.
+
+## What it adds
+
+- One menu with all the portal's links, notifications, profile, password and sign out
+- Three page styles: Portal+, AIUB One and Original
+- Downloads that open or share from the phone
+- An offline screen that recovers by itself
+- An optional fingerprint or face lock
+
+The Portal+ style uses the redrawn pages of the
+[AIUB Portal+](https://github.com/mdrijoanmaruf/AIUB-Plus-Extenstion) extension by mdrijoanmaruf.
 
 ## Run it
 
