@@ -10,7 +10,6 @@ import '../../../core/theme/app_tokens.dart';
 import '../../../core/utils/links.dart';
 import '../../../shared/widgets/app_card.dart';
 import '../../../shared/widgets/menu_row.dart';
-import '../../portal/presentation/sign_out.dart';
 import '../../../shared/widgets/page_scaffolds.dart';
 import '../../../shared/widgets/segmented_tabs.dart';
 import '../../../shared/widgets/text_blocks.dart';
@@ -18,6 +17,7 @@ import '../../app_lock/biometric_service.dart';
 import '../../portal/domain/portal_look.dart';
 import '../../portal/domain/portal_state.dart';
 import '../../portal/presentation/portal_controller.dart';
+import '../../portal/presentation/sign_out.dart';
 import 'settings_controller.dart';
 
 class SettingsScreen extends ConsumerWidget {
