@@ -213,7 +213,10 @@ class _MenuItem extends StatelessWidget {
               ),
               if (badge > 0)
                 Badge(
-                  label: Text(badge > 99 ? '99+' : '$badge'),
+                  label: Text(
+                    badge > 99 ? '99+' : '$badge',
+                    semanticsLabel: '$badge new',
+                  ),
                   backgroundColor: c.primary,
                   textColor: c.onPrimary,
                 ),

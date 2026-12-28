@@ -128,6 +128,7 @@ void main() {
     await tester.tap(find.text('Menu'));
     await tester.pumpAndSettle();
     expect(find.text('7'), findsOneWidget);
+    expect(find.bySemanticsLabel(RegExp('7 new')), findsOneWidget);
     await tester.tap(find.text('Notifications'));
     await tester.pumpAndSettle();
     expect(asked.last, contains('aiub-one-shade'));
