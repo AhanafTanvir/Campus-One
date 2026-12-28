@@ -1,0 +1,17 @@
+{
+  "name": "portal-plus-pages",
+  "private": true,
+  "type": "module",
+  "scripts": { "build": "node build.js" },
+  "dependencies": {
+    "react": "^19.2.4",
+    "react-dom": "^19.2.4",
+    "react-icons": "^5.7.0",
+    "recharts": "^3.8.1",
+    "html2canvas": "^1.4.1",
+    "tailwindcss": "^3.4.17",
+    "postcss": "^8.5.10",
+    "autoprefixer": "^10.5.0",
+    "esbuild": "^0.28.0"
+  }
+}
