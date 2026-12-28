@@ -66,6 +66,16 @@ class PortalState {
   final PortalProblem? problem;
   final List<PortalLink> links;
 
+  /// The links under their headings, in the portal's order. Those without a
+  /// heading are under the empty one.
+  Map<String, List<PortalLink>> get linkGroups {
+    final groups = <String, List<PortalLink>>{};
+    for (final link in links) {
+      (groups[link.group] ??= []).add(link);
+    }
+    return groups;
+  }
+
   /// The page on screen can show the portal's notifications.
   final bool notifications;
   final bool signingOut;

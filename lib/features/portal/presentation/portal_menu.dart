@@ -41,10 +41,7 @@ class PortalMenuSheet extends StatelessWidget {
   Widget build(BuildContext context) {
     final c = context.colors;
     final signedIn = state.session == SessionStatus.signedIn;
-    final groups = <String, List<PortalLink>>{};
-    for (final link in state.links) {
-      (groups[link.group] ??= []).add(link);
-    }
+    final groups = state.linkGroups;
     // Links outside the headings are about the student: profile, password.
     final account = groups.remove('') ?? const <PortalLink>[];
 

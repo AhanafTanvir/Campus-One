@@ -131,6 +131,25 @@ void main() {
     });
   });
 
+  test('groups menu links under their headings, in order', () {
+    PortalLink link(String title, String group) => PortalLink(
+      title,
+      Uri.parse('https://portal.aiub.edu/Student/$title'),
+      group: group,
+    );
+    final groups = PortalState(
+      links: [
+        link('Courses', 'Academics'),
+        link('Profile', ''),
+        link('Search', 'Library'),
+        link('Financials', 'Academics'),
+      ],
+    ).linkGroups;
+    expect(groups.keys, ['Academics', '', 'Library']);
+    expect(groups['Academics']!.map((l) => l.title), ['Courses', 'Financials']);
+    expect(const PortalState().linkGroups, isEmpty);
+  });
+
   group('page look', () {
     test('never hides, shows or blocks anything', () {
       for (final (look, dark) in [
