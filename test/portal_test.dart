@@ -236,6 +236,25 @@ void main() {
       );
     });
 
+    test('shortens a long name but keeps its ending', () {
+      final long = name(
+        'attachment; filename="${'a' * 300}.pdf"',
+        'application/pdf',
+        'https://x/y',
+      );
+      expect(long, hasLength(100));
+      expect(long, endsWith('.pdf'));
+    });
+
+    test('always finds some name', () {
+      expect(name('', '', 'https://x'), 'portal-file');
+      expect(
+        name('attachment; filename="..."', '', 'https://x/y'),
+        'portal-file',
+      );
+      expect(name('attachment', 'image/png', 'https://x/pic'), 'pic.png');
+    });
+
     Future<(DownloadResult, Directory)> run(Map<String, Object> info) async {
       final dir = await Directory.systemTemp.createTemp('aiub');
       addTearDown(() => dir.delete(recursive: true));
